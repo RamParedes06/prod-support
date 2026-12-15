@@ -170,9 +170,14 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
   if (!authHydrated || !auth) {
     return (
-      <div className="min-h-screen bg-[#f6f8fb] flex items-center justify-center text-sm text-slate-400">
-        Verifying session…
-      </div>
+      <>
+        <div className="min-h-screen bg-[#f6f8fb] flex items-center justify-center text-sm text-slate-400">
+          Verifying session…
+        </div>
+        <div className="hidden" aria-hidden="true">
+          {children}
+        </div>
+      </>
     );
   }
 
