@@ -80,6 +80,22 @@ const TOOLS = [
       </svg>
     ),
   },
+  {
+    href: "/support/wash",
+    title: "Wash Support",
+    description:
+      "Update wash merchantName, location, load, price, totalPrice, extraCharge, and totalAmount.",
+    endpoint: "PATCH /transactions/:id/wash",
+    accent: "bg-cyan-50 text-cyan-600 border-cyan-200/80",
+    hoverBorder: "hover:border-cyan-300",
+    icon: (
+      <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M3 6h18" />
+        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+        <circle cx="12" cy="14" r="3" />
+      </svg>
+    ),
+  },
 ];
 
 const ENDPOINTS = [
@@ -112,6 +128,12 @@ const ENDPOINTS = [
     badge: "bg-amber-50 text-amber-700 border-amber-200/80",
     path: "/support/doors/status",
     purpose: "Update door status (available, occupied, penciled)",
+  },
+  {
+    method: "PATCH",
+    badge: "bg-amber-50 text-amber-700 border-amber-200/80",
+    path: "/transactions/:id/wash",
+    purpose: "Update wash merchant, load, and order pricing",
   },
 ];
 
@@ -241,6 +263,15 @@ export default function CommandCenterClient() {
                   className="rounded-lg border border-violet-200 bg-violet-50 px-2.5 py-1 text-[11px] font-medium text-violet-700 hover:bg-violet-100 cursor-pointer"
                 >
                   → Payment Ref
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    router.push(`/support/wash?txId=${encodeURIComponent(quickId.trim())}`)
+                  }
+                  className="rounded-lg border border-cyan-200 bg-cyan-50 px-2.5 py-1 text-[11px] font-medium text-cyan-700 hover:bg-cyan-100 cursor-pointer"
+                >
+                  → Wash Support
                 </button>
                 <button
                   type="button"

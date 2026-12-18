@@ -15,6 +15,7 @@ export type OperationTool =
   | "doors"
   | "door-status"
   | "payment"
+  | "wash"
   | "lookup"
   | "auth";
 

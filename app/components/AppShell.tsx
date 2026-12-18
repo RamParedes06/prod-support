@@ -83,6 +83,19 @@ const NAV_ITEMS: NavItem[] = [
       </svg>
     ),
   },
+  {
+    href: "/support/wash",
+    label: "Wash Support",
+    shortDesc: "Update merchant, load & order pricing",
+    section: "operations",
+    icon: (
+      <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M3 6h18" />
+        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+        <circle cx="12" cy="14" r="3" />
+      </svg>
+    ),
+  },
 ];
 
 const TOOL_LABELS: Record<OperationTool, { label: string; color: string }> = {
@@ -90,6 +103,7 @@ const TOOL_LABELS: Record<OperationTool, { label: string; color: string }> = {
   doors: { label: "Door Assign", color: "bg-emerald-50 text-emerald-700 border-emerald-200/80" },
   "door-status": { label: "Door Status", color: "bg-amber-50 text-amber-700 border-amber-200/80" },
   payment: { label: "Payment", color: "bg-violet-50 text-violet-700 border-violet-200/80" },
+  wash: { label: "Wash", color: "bg-cyan-50 text-cyan-700 border-cyan-200/80" },
   lookup: { label: "Inspect", color: "bg-slate-100 text-slate-700 border-slate-200/80" },
   auth: { label: "Auth", color: "bg-indigo-50 text-indigo-700 border-indigo-200/80" },
 };
@@ -485,6 +499,20 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                       Attach Payment / Reference
                     </span>
                     <span className="font-mono text-xs text-violet-600">
+                      txId={trimmedQuery}
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      navigateTo(`/support/wash?txId=${encodeURIComponent(trimmedQuery)}`)
+                    }
+                    className="w-full flex items-center justify-between rounded-xl px-3 py-2 text-left text-sm hover:bg-cyan-50/70 transition-colors cursor-pointer"
+                  >
+                    <span className="font-medium text-slate-800">
+                      Update Wash Details
+                    </span>
+                    <span className="font-mono text-xs text-cyan-600">
                       txId={trimmedQuery}
                     </span>
                   </button>

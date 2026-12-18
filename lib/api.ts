@@ -47,6 +47,22 @@ export interface AddTransactionPaymentPayload {
   status?: string;
 }
 
+export interface OrderPricing {
+  extraCharge?: string;
+  totalAmount?: string;
+  [key: string]: unknown;
+}
+
+export interface UpdateTransactionWashPayload {
+  merchantName?: string;
+  location?: string;
+  load?: number;
+  price?: number;
+  totalPrice?: number;
+  extraCharge?: number;
+  totalAmount?: number;
+}
+
 export interface Transaction {
   _id: string;
   id: string;
@@ -56,6 +72,12 @@ export interface Transaction {
   doors: Door[];
   payment?: Payment | null;
   payments?: Payment[];
+  merchantName?: string;
+  location?: string;
+  load?: number;
+  price?: number;
+  totalPrice?: number;
+  orderPricing?: OrderPricing;
   updatedAt: string;
 }
 
@@ -179,6 +201,26 @@ export async function addTransactionPayment(
 ): Promise<Transaction> {
   const res = await fetch(
     `${BASE_URL}/support/transactions/${encodeURIComponent(transactionId)}/payment`,
+    {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json", ...getAuthHeaders() },
+      body: JSON.stringify(payload),
+    }
+  );
+  if (!res.ok) {
+    throw new Error(await extractErrorMessage(res));
+  }
+  const data = await res.json();
+  return normaliseTransaction(data);
+}
+
+/** PATCH /transactions/:id/wash */
+export async function updateTransactionWash(
+  transactionId: string,
+  payload: UpdateTransactionWashPayload
+): Promise<Transaction> {
+  const res = await fetch(
+    `${BASE_URL}/transactions/${encodeURIComponent(transactionId)}/wash`,
     {
       method: "PATCH",
       headers: { "Content-Type": "application/json", ...getAuthHeaders() },
